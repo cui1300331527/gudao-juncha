@@ -19,8 +19,16 @@ python3 -m http.server 8080
 ## 生成二维码
 
 ```bash
-python3 make_qr.py "https://<用户名>.github.io/gudao-juncha/"
+# 纯二维码 PNG
+python3 make_qr.py "https://cui1300331527.github.io/gudao-juncha/"
+
+# 额外输出带中文标题的分享卡片 qr_card.png
+python3 make_qr.py "https://cui1300331527.github.io/gudao-juncha/" . --card
 ```
+
+## 线上地址
+
+https://cui1300331527.github.io/gudao-juncha/
 
 ## 重新部署
 

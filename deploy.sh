@@ -34,7 +34,8 @@ echo "== 3/5 推送到 GitHub =="
 git remote remove origin >/dev/null 2>&1 || true
 git remote add origin "https://github.com/${GH_USER}/${REPO}.git"
 BASIC=$(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 | tr -d '\n')
-git -c http.extraheader="Authorization: Basic ${BASIC}" push -u origin main --force
+# 说明：不加 --force，避免误覆盖远程已有历史；若远程有内容再走 fetch+rebase 分支。
+git -c http.extraheader="Authorization: Basic ${BASIC}" push -u origin main
 
 echo "== 4/5 开启 GitHub Pages（main 分支根目录）=="
 CODE=$(curl -s -o /tmp/pages_resp.json -w '%{http_code}' -X POST -H "${AUTH_HEADER}" -H 'Accept: application/vnd.github+json' \
